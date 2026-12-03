@@ -1,0 +1,109 @@
+{
+  "profile": "shifted_synthetic",
+  "runs_per_class": 50,
+  "seed": 999,
+  "model": "mlp",
+  "model_metrics": {
+    "accuracy": 0.644,
+    "macro_precision": 0.7922,
+    "macro_recall": 0.644,
+    "macro_f1": 0.5992,
+    "normal_false_alarm_rate": 0.9,
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        16,
+        2,
+        27
+      ],
+      [
+        0,
+        40,
+        4,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        48,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        15,
+        21,
+        14
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        47
+      ]
+    ],
+    "class_order": [
+      "normal",
+      "database_exhaustion",
+      "traffic_spike",
+      "api_latency",
+      "resource_saturation"
+    ]
+  },
+  "rule_baseline_metrics": {
+    "accuracy": 0.856,
+    "macro_precision": 0.8991,
+    "macro_recall": 0.856,
+    "macro_f1": 0.8536,
+    "normal_false_alarm_rate": 0.06,
+    "confusion_matrix": [
+      [
+        47,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        40,
+        0
+      ],
+      [
+        6,
+        0,
+        16,
+        1,
+        27
+      ]
+    ],
+    "class_order": [
+      "normal",
+      "database_exhaustion",
+      "traffic_spike",
+      "api_latency",
+      "resource_saturation"
+    ]
+  },
+  "warning": "Both training and stress-test samples are synthetic. Do not treat as real operational incident accuracy."
+}

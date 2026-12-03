@@ -1,0 +1,120 @@
+{
+  "dataset": "Server Machine Dataset (SMD)",
+  "machine": "machine-1-2",
+  "task": "binary_window_anomaly_detection",
+  "experiment_type": "per_machine_retraining_and_evaluation",
+  "training_windows": 592,
+  "validation_windows": 148,
+  "test_windows": 740,
+  "anomalous_test_windows": 27,
+  "window_size": 32,
+  "feature_count": 38,
+  "threshold_method": "99th_percentile_of_normal_validation_scores",
+  "random_seed": 401,
+  "models": {
+    "original_autoencoder": {
+      "architecture": "original_autoencoder",
+      "best_epoch": 40,
+      "threshold": 5.915769577026367,
+      "threshold_percentile": 99.0,
+      "preprocessing": {
+        "std_floor": 1e-06,
+        "z_clip": null
+      },
+      "checkpoint": "smd_machine-1-2_original_autoencoder.pt",
+      "metrics": {
+        "accuracy": 0.9662162162162162,
+        "precision": 0.625,
+        "recall": 0.18518518518518517,
+        "f1": 0.2857142857142857,
+        "normal_false_alarm_rate": 0.004207573632538569,
+        "confusion_matrix": [
+          [
+            710,
+            3
+          ],
+          [
+            22,
+            5
+          ]
+        ],
+        "class_order": [
+          "normal",
+          "anomaly"
+        ],
+        "true_negatives": 710,
+        "false_positives": 3,
+        "false_negatives": 22,
+        "true_positives": 5
+      }
+    },
+    "robust_autoencoder": {
+      "architecture": "robust_autoencoder",
+      "best_epoch": 40,
+      "threshold": 0.8072839379310608,
+      "threshold_percentile": 99.0,
+      "preprocessing": {
+        "std_floor": 0.01,
+        "z_clip": 5.0
+      },
+      "checkpoint": "smd_machine-1-2_robust_autoencoder.pt",
+      "metrics": {
+        "accuracy": 0.9702702702702702,
+        "precision": 0.7272727272727273,
+        "recall": 0.2962962962962963,
+        "f1": 0.42105263157894735,
+        "normal_false_alarm_rate": 0.004207573632538569,
+        "confusion_matrix": [
+          [
+            710,
+            3
+          ],
+          [
+            19,
+            8
+          ]
+        ],
+        "class_order": [
+          "normal",
+          "anomaly"
+        ],
+        "true_negatives": 710,
+        "false_positives": 3,
+        "false_negatives": 19,
+        "true_positives": 8
+      }
+    },
+    "isolation_forest": {
+      "architecture": "isolation_forest",
+      "threshold": 0.6229593998931499,
+      "threshold_percentile": 99.0,
+      "derived_feature_count": 76,
+      "metrics": {
+        "accuracy": 0.9716216216216216,
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "f1": 0.36363636363636365,
+        "normal_false_alarm_rate": 0.0,
+        "confusion_matrix": [
+          [
+            713,
+            0
+          ],
+          [
+            21,
+            6
+          ]
+        ],
+        "class_order": [
+          "normal",
+          "anomaly"
+        ],
+        "true_negatives": 713,
+        "false_positives": 0,
+        "false_negatives": 21,
+        "true_positives": 6
+      }
+    }
+  },
+  "limitations": "All three approaches were retrained on machine-1-2 data, so this tests method replication, not direct model transfer. Machine-1-2 test labels are used only for final scoring, not threshold selection. Windows may overlap, so the observations are not independent."
+}

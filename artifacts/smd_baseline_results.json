@@ -1,0 +1,38 @@
+{
+  "dataset": "Server Machine Dataset (SMD)",
+  "machine": "machine-1-1",
+  "task": "binary_window_anomaly_detection",
+  "architecture": "isolation_forest",
+  "window_size": 32,
+  "feature_count": 38,
+  "derived_feature_count": 76,
+  "training_windows": 712,
+  "validation_windows": 177,
+  "test_windows": 889,
+  "anomalous_test_windows": 91,
+  "threshold_method": "normal_validation_score_percentile",
+  "threshold_percentile": 99,
+  "threshold": 0.6638592161222974,
+  "metrics": {
+    "accuracy": 0.8548931383577053,
+    "precision": 0.3467741935483871,
+    "recall": 0.4725274725274725,
+    "f1": 0.4,
+    "normal_false_alarm_rate": 0.10150375939849623,
+    "confusion_matrix": [
+      [
+        717,
+        81
+      ],
+      [
+        48,
+        43
+      ]
+    ],
+    "class_order": [
+      "normal",
+      "anomaly"
+    ]
+  },
+  "limitations": "Offline window-level evaluation on one SMD machine. Isolation Forest uses window mean and standard deviation, whereas the autoencoder uses full telemetry windows."
+}

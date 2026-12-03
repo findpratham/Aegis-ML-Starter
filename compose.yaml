@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: aegis_dev_only
+      POSTGRES_DB: aegis
+    ports:
+      - '5433:5432'
+    volumes:
+      - aegis-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegis"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  # Optional containerized backend: baseline detection only unless you add
+  # PyTorch to the container. Local .venv supports both rules and ML.
+  api:
+    profiles: ["api"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      AEGIS_DATABASE_URL: postgresql+psycopg://aegis:aegis_dev_only@postgres:5432/aegis
+      AEGIS_MODEL_PATH: artifacts/1d_cnn.pt
+    ports:
+      - '8000:8000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  aegis-pgdata:

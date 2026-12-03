@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Aegis: Start React Dashboard",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Aegis: Run API Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m pytest -q",
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Aegis: Generate Research Dataset",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m ml.generate_dataset --per-class 120 --seed 401",
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    }
+  ]
+}

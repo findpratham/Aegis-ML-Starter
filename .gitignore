@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+# OS / editor
+.DS_Store
+.idea/
+# secrets
+.env
+# local datasets, databases, checkpoints
+*.db
+*.db-shm
+*.db-wal
+data/*.npz
+artifacts/*.pt
+# frontend
+frontend/node_modules/
+frontend/dist/
+# misc
+*.log
+data/smd/
+data/smd_*.npz
+# Additional environment files
+.env.*
+!.env.example
+
+# Additional database files
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Vercel local configuration
+.vercel/
+
+# Frontend cache
+frontend/.vite/
+
+# Python build files
+build/
+dist/
+*.egg-info/

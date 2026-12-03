@@ -1,0 +1,38 @@
+{
+  "dataset": "Server Machine Dataset (SMD)",
+  "machine": "machine-1-1",
+  "task": "binary_window_anomaly_detection",
+  "architecture": "mlp_autoencoder",
+  "window_size": 32,
+  "feature_count": 38,
+  "training_windows": 712,
+  "validation_windows": 177,
+  "test_windows": 889,
+  "anomalous_test_windows": 91,
+  "best_epoch": 40,
+  "threshold_method": "percentile_of_normal_validation_errors",
+  "threshold_percentile": 99.0,
+  "threshold": 0.41647252440452576,
+  "metrics": {
+    "accuracy": 0.545556805399325,
+    "precision": 0.18383838383838383,
+    "recall": 1.0,
+    "f1": 0.310580204778157,
+    "normal_false_alarm_rate": 0.506265664160401,
+    "confusion_matrix": [
+      [
+        394,
+        404
+      ],
+      [
+        0,
+        91
+      ]
+    ],
+    "class_order": [
+      "normal",
+      "anomaly"
+    ]
+  },
+  "limitations": "Window-level results on one SMD machine; not a real-time production evaluation."
+}

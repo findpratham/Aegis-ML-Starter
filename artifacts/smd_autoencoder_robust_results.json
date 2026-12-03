@@ -1,0 +1,46 @@
+{
+  "dataset": "Server Machine Dataset (SMD)",
+  "machine": "machine-1-1",
+  "task": "binary_window_anomaly_detection",
+  "architecture": "mlp_autoencoder_robust_preprocessing",
+  "window_size": 32,
+  "feature_count": 38,
+  "training_windows": 712,
+  "validation_windows": 177,
+  "test_windows": 889,
+  "anomalous_test_windows": 91,
+  "best_epoch": 40,
+  "preprocessing": {
+    "std_floor": 0.01,
+    "normalized_clip": [
+      -5.0,
+      5.0
+    ],
+    "fitted_on": "training windows only"
+  },
+  "threshold_method": "99th_percentile_of_normal_validation_errors",
+  "threshold_percentile": 99.0,
+  "threshold": 0.2140701413154602,
+  "metrics": {
+    "accuracy": 0.6962879640044994,
+    "precision": 0.24788732394366197,
+    "recall": 0.967032967032967,
+    "f1": 0.39461883408071746,
+    "normal_false_alarm_rate": 0.33458646616541354,
+    "confusion_matrix": [
+      [
+        531,
+        267
+      ],
+      [
+        3,
+        88
+      ]
+    ],
+    "class_order": [
+      "normal",
+      "anomaly"
+    ]
+  },
+  "limitations": "Exploratory follow-up: preprocessing was proposed after examining machine-1-1 test-set diagnostics. Independent validation is needed."
+}
