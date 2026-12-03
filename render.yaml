@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: aegis-spectrum
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile.deploy
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+
+    envVars:
+      - key: AEGIS_DATABASE_URL
+        fromDatabase:
+          name: aegis-spectrum-db
+          property: connectionString
+
+      - key: AEGIS_MODEL_PATH
+        value: /app/model/1d_cnn.pt
+
+databases:
+  - name: aegis-spectrum-db
+    databaseName: aegis
+    user: aegis
+    plan: free
+    region: oregon
+    ipAllowList: []
